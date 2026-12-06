@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Fetcher App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Weather Fetcher App</h1>
+            <p>Check the weather of any city</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="Enter city name">
+            <button onclick="searchWeather()">Search</button>
+            <button class="location-button" onclick="getMyLocation()">My Location</button>
+        </div>
+
+        <p id="message"></p>
+
+        <section id="weatherBox" class="weather-box hidden">
+            <div class="top-line">
+                <div>
+                    <h2 id="cityName">City</h2>
+                    <p id="condition">Weather condition</p>
+                </div>
+                <img id="weatherIcon" src="" alt="Weather icon">
+            </div>
+
+            <h1 id="temperature">-- °C</h1>
+            <p id="feelsLike"></p>
+
+            <div class="details">
+                <div class="detail-card">
+                    <h3>Humidity</h3>
+                    <p id="humidity">-- %</p>
+                </div>
+                <div class="detail-card">
+                    <h3>Wind Speed</h3>
+                    <p id="windSpeed">-- m/s</p>
+                </div>
+            </div>
+
+            <p id="weatherAlert" class="alert"></p>
+            <button onclick="saveFavourite()">Add to Favourites</button>
+        </section>
+
+        <section class="extra-section">
+            <h2>Favourite Cities</h2>
+            <div id="favourites"></div>
+        </section>
+
+        <section class="extra-section">
+            <h2>5-Day Forecast</h2>
+            <div id="forecast" class="forecast-list"></div>
+        </section>
+
+        <footer>
+            <p>Weather information is provided by OpenWeatherMap.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
